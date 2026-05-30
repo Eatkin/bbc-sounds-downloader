@@ -1,0 +1,63 @@
+[project]
+name = "bbc-sounds-downloader"
+version = "0.1.0"
+description = "Download / cron-able bbc sounds downloader"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "beautifulsoup4>=4.14.3",
+    "pyyaml>=6.0.3",
+    "requests>=2.34.2",
+    "yt-dlp>=2026.3.17",
+]
+
+[project.optional-dependencies]
+dev = ["ruff", "ty", "pytest", "pre-commit"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+  "E",    # pycodestyle errors
+  "W",    # pycodestyle warnings
+    "F",    # pyflakes (flake8 core)
+    "I",    # isort
+    "N",    # pep8-naming (snake_case, PascalCase enforcement)
+    "UP",   # pyupgrade (modernise syntax)
+    "B",    # flake8-bugbear (real bugs)
+    "C90",  # mccabe complexity
+    "SIM",  # flake8-simplify
+    "RUF",  # ruff-native rules
+    "C4",   # flake8-comprehensions (replaces flake8-comprehensions)
+]
+ignore = [
+    "E501",
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.isort]
+force-single-line = true
+lines-after-imports = 2
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+
+[tool.ruff.format]
+[tool.ty]
+[tool.ty.environment]
+python-version = "3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
